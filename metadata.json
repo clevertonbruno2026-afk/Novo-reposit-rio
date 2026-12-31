@@ -1,0 +1,6 @@
+{
+  "name": "Pro Manager 27",
+  "description": "Simulador completo de técnico de futebol para a temporada 2027 com elencos reais, escudos reais em imagem, Séries A–D, 23 Estaduais, ligas europeias, motor de partida 2D ao vivo, táticas, transferências, olheiros, treinamento, base e finanças.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

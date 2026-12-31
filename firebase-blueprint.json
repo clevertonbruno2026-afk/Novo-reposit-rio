@@ -1,0 +1,406 @@
+{
+  "entities": {
+    "OnlineProfile": {
+      "title": "OnlineProfile",
+      "description": "Public manager profile and global leaderboard statistics (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "favoriteClubId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "favoriteClubName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "played": {
+          "type": "integer"
+        },
+        "won": {
+          "type": "integer"
+        },
+        "drawn": {
+          "type": "integer"
+        },
+        "lost": {
+          "type": "integer"
+        },
+        "goalsFor": {
+          "type": "integer"
+        },
+        "goalsAgainst": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "trophies": {
+          "type": "integer"
+        },
+        "isPublicLeaderboard": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "favoriteClubId",
+        "favoriteClubName",
+        "played",
+        "won",
+        "drawn",
+        "lost",
+        "goalsFor",
+        "goalsAgainst",
+        "points",
+        "trophies",
+        "isPublicLeaderboard",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OnlineRoom": {
+      "title": "OnlineRoom",
+      "description": "Multiplayer online football manager room/league.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "hostUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["lobby", "active", "finished"]
+        },
+        "maxPlayers": {
+          "type": "integer"
+        },
+        "memberCount": {
+          "type": "integer"
+        },
+        "currentRound": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomId",
+        "name",
+        "hostUid",
+        "status",
+        "maxPlayers",
+        "memberCount",
+        "currentRound",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Manager participating inside an online room.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "clubId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clubName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "clubAbbr": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "clubColor": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "formation": {
+          "type": "string",
+          "enum": ["4-3-3", "4-2-3-1", "4-4-2", "3-5-2", "4-1-4-1", "5-3-2", "3-4-3"]
+        },
+        "mentality": {
+          "type": "string",
+          "enum": ["muito_defensiva", "defensiva", "equilibrada", "ofensiva", "muito_ofensiva"]
+        },
+        "teamStrength": {
+          "type": "integer"
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "played": {
+          "type": "integer"
+        },
+        "won": {
+          "type": "integer"
+        },
+        "drawn": {
+          "type": "integer"
+        },
+        "lost": {
+          "type": "integer"
+        },
+        "goalsFor": {
+          "type": "integer"
+        },
+        "goalsAgainst": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "roomId",
+        "displayName",
+        "clubId",
+        "clubName",
+        "clubAbbr",
+        "clubColor",
+        "formation",
+        "mentality",
+        "teamStrength",
+        "ready",
+        "played",
+        "won",
+        "drawn",
+        "lost",
+        "goalsFor",
+        "goalsAgainst",
+        "points",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "RoomMatch": {
+      "title": "RoomMatch",
+      "description": "Head-to-head online fixture and result between two managers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "round": {
+          "type": "integer"
+        },
+        "homeUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "awayUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "homeClubId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "awayClubId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "homeClubName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "awayClubName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "homeGoals": {
+          "type": "integer"
+        },
+        "awayGoals": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "finished"]
+        },
+        "highlights": {
+          "type": "array"
+        },
+        "playedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "round",
+        "homeUid",
+        "awayUid",
+        "homeClubId",
+        "awayClubId",
+        "homeClubName",
+        "awayClubName",
+        "homeGoals",
+        "awayGoals",
+        "status",
+        "highlights",
+        "playedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Live chat message inside an online room.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "clubAbbr": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "senderUid",
+        "senderName",
+        "clubAbbr",
+        "text",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/onlineProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/OnlineProfile" },
+      "description": "Public manager profiles used for global online ranking (no PII)."
+    },
+    "/onlineRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/OnlineRoom" },
+      "description": "Online league rooms identified by shareable invite code."
+    },
+    "/onlineRooms/{roomId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/RoomMember" },
+      "description": "Managers joined inside a room with club, tactic, and standings stats."
+    },
+    "/onlineRooms/{roomId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/RoomMatch" },
+      "description": "Scheduled and finished head-to-head online matches inside a room."
+    },
+    "/onlineRooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Real-time chat messages between managers in a room."
+    }
+  }
+}

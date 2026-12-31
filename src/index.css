@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --surface-canvas: #080d17;
+  --surface-panel: #0e1625;
+  --surface-elevated: #141f33;
+  --surface-hover: #1a2740;
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.22);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--surface-canvas);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars for high-density data tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
+
+/* Pro Manager 27 startup splash animations (compositor-only) */
+@keyframes pm-logo-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(18px);
+    filter: drop-shadow(0 0 0 rgba(234, 179, 8, 0));
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.025) translateY(-2px);
+    filter: drop-shadow(0 18px 42px rgba(234, 179, 8, 0.28));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.65));
+  }
+}
+
+@keyframes pm-glow-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+}
+
+@keyframes pm-sheen-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  20% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(180%) skewX(-22deg);
+  }
+}
+
+@keyframes pm-pitch-fade {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.14;
+    transform: scale(1);
+  }
+}
+
+@keyframes pm-caption-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pm-bar-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.pm-animate-logo {
+  animation: pm-logo-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pm-animate-glow {
+  animation: pm-glow-pulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pm-animate-sheen {
+  animation: pm-sheen-sweep 1.05s 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pm-animate-pitch {
+  animation: pm-pitch-fade 1.1s ease-out forwards;
+}
+
+.pm-animate-caption {
+  opacity: 0;
+  animation: pm-caption-rise 0.6s 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pm-animate-bar {
+  transform-origin: left center;
+  animation: pm-bar-fill 2.05s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-animate-logo,
+  .pm-animate-glow,
+  .pm-animate-pitch,
+  .pm-animate-caption,
+  .pm-animate-bar {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .pm-animate-sheen {
+    display: none;
+  }
+}
+
